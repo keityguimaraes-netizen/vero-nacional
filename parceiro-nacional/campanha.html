@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vero · Parcial Campanha</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+:root{--pink:#EE0056;--pink-dark:#D20032;--plum:#920026;--plum-soft:#D20032;--paper:#FFF8F6;--card:#FFFFFF;--tint:#FFF0F4;--track:#FFE3EA;--ink:#2B0A18;--ink-soft:#5F5F5F;--line:#FFE8EE;--pos:#1F8A5F;--pos-tint:#E4F5EC;--att:#FF8D17;--att-tint:#FFEEDC;--laranja:#FF8D17;--rosaclaro:#FF7EA0;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#E8E1E3;font-family:'Inter',sans-serif;display:flex;justify-content:center;padding:40px 0;}
+.card{width:1080px;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(43,11,27,0.35);}
+.header{background:var(--pink);padding:56px 64px 48px;position:relative;overflow:hidden;}
+.header::after{content:"";position:absolute;left:50%;top:50%;width:640px;height:640px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 68%);}
+.blob{position:absolute;border-radius:50%;z-index:1;}
+.blob-laranja{width:150px;height:150px;background:var(--laranja);left:-40px;bottom:-55px;}
+.blob-bordo{width:100px;height:70px;background:var(--plum);border-radius:50%;left:70px;bottom:-30px;}
+.blob-claro{width:34px;height:34px;background:var(--rosaclaro);left:150px;bottom:20px;}
+.blob-claro2{width:18px;height:18px;background:var(--rosaclaro);opacity:0.7;left:185px;bottom:0px;}
+.header-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;}
+.logo-mark{width:200px;}
+.logo-mark img{width:100%;height:auto;display:block;}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.14em;color:#FFC1D8;text-transform:uppercase;text-align:right;}
+.headline{font-family:'Fredoka',sans-serif;font-weight:700;font-size:80px;color:#FFFFFF;line-height:0.95;margin-top:28px;letter-spacing:-0.01em;position:relative;z-index:2;}
+.subline{font-size:16.5px;color:#FFDDE9;margin-top:14px;max-width:560px;line-height:1.5;position:relative;z-index:2;}
+.summary{background:var(--plum);padding:34px 64px 40px;display:grid;grid-template-columns:repeat(5,1fr);gap:26px 0;border-top:1px solid rgba(255,255,255,0.08);position:relative;}
+.fonte-nota-clara{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.04em;color:#D9A8B8;margin-top:10px;}
+.summary.com-ocorrencias{padding-top:56px;}
+.ocorrencias-btn{position:absolute;top:16px;right:64px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:#fff;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.32);border-radius:20px;padding:8px 14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:background 0.15s;}
+.ocorrencias-btn:hover{background:rgba(255,255,255,0.28);}
+.summary-item{padding-right:16px;}
+.summary-item:not(:nth-child(5n)){border-right:1px solid rgba(255,255,255,0.12);}
+.summary-item:nth-child(5n+2),.summary-item:nth-child(5n+3),.summary-item:nth-child(5n+4),.summary-item:nth-child(5n){padding-left:16px;}
+.summary-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.05em;text-transform:uppercase;color:#C98FA3;line-height:1.3;}
+.summary-value{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:25px;color:#FFFFFF;margin-top:6px;}
+.summary-value.accent{color:#FF7EA0;}
+.summary-sub{font-size:12.5px;color:#D9A8B8;margin-top:3px;}
+.summary-sub-small{font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:#D9A8B8;margin-top:4px;line-height:1.4;}
+.cor-valor-pos{color:#4ADE80 !important;}
+.cor-valor-neg{color:#FF6B6B !important;}
+.body{padding:48px 64px 20px;}
+.section-intro{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;}
+.section-note-wrap{display:flex;align-items:center;gap:14px;}
+.planos-essencial-btn{position:static;color:var(--pink-dark);background:var(--tint);border:1px solid var(--line);}
+.campanha-btn{right:auto;left:64px;}
+.planos-essencial-btn:hover{background:var(--pink);color:#fff;border-color:var(--pink);}
+.section-title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;color:var(--ink);}
+.section-note{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-soft);letter-spacing:0.04em;}
+.manager{margin-bottom:36px;}
+.manager-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px;}
+.manager-name-wrap{display:flex;align-items:center;gap:12px;}
+.manager-index{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--pink);border:1.5px solid var(--pink);border-radius:20px;padding:3px 10px;letter-spacing:0.05em;}
+.manager-name{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;color:var(--ink);}
+.manager-proj{text-align:right;}
+.manager-proj-value{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;}
+.manager-proj-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);}
+.tag-pos{color:var(--pos);}
+.tag-neu{color:var(--pink-dark);}
+.tag-att{color:var(--att);}
+.bar-row{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.bar-track{position:relative;flex:1;height:14px;background:var(--track);border-radius:20px;overflow:visible;}
+.bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg, var(--pink) 0%, var(--pink-dark) 100%);}
+.bar-marker{position:absolute;top:-5px;width:2px;height:24px;background:var(--ink);opacity:0.25;}
+.bar-marker-label{position:absolute;top:-22px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;color:var(--ink-soft);transform:translateX(-50%);}
+.bar-caption{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);white-space:nowrap;}
+.dealers{display:flex;flex-direction:column;gap:10px;}
+.dealer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;}
+.dealer-head-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.dealer-head-row .dealer-name{flex:1;}
+.dealer-destaque-pill{font-size:12px;padding:5px 10px;white-space:nowrap;}
+.dealer-metrics-grid{display:flex;flex-wrap:wrap;gap:10px;}
+.dealer-metrics-grid .dealer-metric{flex:1 1 100px;min-width:88px;text-align:left;}
+.manager-metrics{display:flex;flex-wrap:wrap;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px;margin-top:6px;}
+.manager-metrics .dealer-metric{flex:1 1 100px;min-width:88px;text-align:left;}
+.nivel-toggle{margin-top:14px;}
+.nivel-toggle summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--pink-dark);background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:10px 16px;list-style:none;user-select:none;}
+.nivel-toggle summary::-webkit-details-marker{display:none;}
+.nivel-toggle summary::before{content:"▸ ";}
+.nivel-toggle[open] summary::before{content:"▾ ";}
+.nivel-toggle > div{margin-top:12px;}
+.nivel-toggle-aninhado{margin-top:12px;}
+.nivel-toggle-aninhado summary{background:var(--paper);font-size:11px;padding:8px 14px;}
+.dealer-link{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;background:var(--tint);color:var(--pink-dark);text-decoration:none;font-size:16px;font-weight:700;justify-self:center;transition:background 0.15s, color 0.15s;}
+.dealer-link:hover{background:var(--pink);color:#fff;}
+.dealer-name{font-size:13.5px;font-weight:600;color:var(--ink);}
+.dealer-name span{display:block;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:10.5px;color:var(--ink-soft);margin-top:2px;}
+.dealer-metric{text-align:right;}
+.dealer-metric-value{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;color:var(--ink);}
+.dealer-metric-label{font-family:'IBM Plex Mono',monospace;font-size:8.5px;color:var(--ink-soft);letter-spacing:0.03em;text-transform:uppercase;margin-top:2px;}
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;padding:4px 8px;border-radius:20px;}
+.pill-pos{background:var(--pos-tint);color:var(--pos);}
+.pill-neu{background:var(--tint);color:var(--pink-dark);}
+.pill-att{background:var(--att-tint);color:var(--att);}
+.total-strip{margin:8px 64px 44px;background:var(--plum);border-radius:18px;padding:26px 32px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;}
+.total-blob-laranja{position:absolute;width:90px;height:90px;border-radius:50%;background:var(--laranja);opacity:0.9;right:-30px;top:-40px;z-index:0;}
+.total-blob-claro{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--rosaclaro);right:70px;top:-10px;z-index:0;}
+.total-left{display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+.total-badge{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:#fff;background:var(--pink);border-radius:10px;padding:8px 12px;letter-spacing:0.02em;}
+.total-caption{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#D9A8B8;}
+.total-numbers{display:flex;gap:20px;position:relative;z-index:1;}
+.total-num{text-align:right;}
+.total-num-value{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;color:#fff;}
+.total-num-label{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#C98FA3;text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+.footer{padding:24px 64px 40px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);position:relative;overflow:hidden;}
+.footer-blob-claro{position:absolute;width:70px;height:70px;border-radius:50%;background:var(--tint);left:-25px;bottom:-35px;z-index:0;}
+.footer-blob-laranja{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--att-tint);left:52px;bottom:8px;z-index:0;}
+.footer-left{display:flex;align-items:center;gap:10px;position:relative;z-index:1;}
+.footer-logo{width:110px;}
+.footer-logo img{width:100%;height:auto;display:block;}
+.footer-text{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);}
+.footer-right{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);text-align:right;position:relative;z-index:1;}
+.footer-views{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);margin-top:4px;}
+.footer-download{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;color:var(--pink-dark);background:var(--tint);border-radius:20px;padding:9px 16px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;position:relative;z-index:1;transition:background 0.15s, color 0.15s;}
+.footer-download:hover{background:var(--pink);color:#fff;}
+
+.top-planos{padding:8px 64px 40px;position:relative;}
+.top-planos-blob{position:absolute;width:36px;height:36px;border-radius:50%;background:var(--tint);right:60px;top:2px;z-index:0;}
+.top-planos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px;}
+.plano-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;position:relative;overflow:hidden;}
+.plano-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--pink),var(--pink-dark));}
+.plano-rank{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--pink-dark);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;margin-bottom:12px;}
+.plano-nome{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35;min-height:52px;}
+.plano-stats{display:flex;align-items:baseline;gap:8px;margin-top:14px;}
+.plano-count{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:var(--pink-dark);}
+.plano-count-label{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);text-transform:uppercase;}
+.plano-pct{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin-top:4px;}
+
+.regioes-section{padding-top:8px;}
+.regioes-resumo{display:flex;align-items:center;gap:20px;margin-top:16px;margin-bottom:14px;flex-wrap:wrap;}
+.regioes-resumo-destaque{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:30px;color:var(--pink-dark);display:flex;align-items:baseline;gap:8px;}
+.regioes-resumo-destaque-label{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.04em;}
+.regioes-resumo-secundario{display:flex;align-items:center;gap:10px;}
+.regiao-pill{font-size:14px;padding:6px 12px;}
+.regiao-pill-sm{font-size:11.5px;padding:4px 9px;}
+.regiao-caption{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);}
+.regioes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.regiao-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;}
+.regiao-nome{font-family:'Fredoka',sans-serif;font-weight:600;font-size:15px;color:var(--ink);margin-bottom:8px;}
+.regiao-du-destaque{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:26px;color:var(--pink-dark);}
+.regiao-du-label{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:10px;}
+.regiao-secundario{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:12px;}
+.regiao-bar-track{height:10px;}
+.regiao-bar-track .bar-marker{height:18px;top:-4px;}
+
+.campanha-faixas{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px;position:relative;z-index:2;}
+.campanha-faixa{background:rgba(255,255,255,0.14);border-radius:14px;padding:12px 20px;text-align:center;min-width:96px;}
+.campanha-faixa-pct{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;color:#FFFFFF;}
+.campanha-faixa-valor{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--laranja);margin-top:2px;}
+.campanha-legenda{padding:24px 64px 0;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.04em;color:var(--ink-soft);}
+.campanha-legenda .ponto{display:inline-block;width:9px;height:9px;border-radius:50%;background:#E00000;margin-right:6px;}
+.campanha-premio{color:var(--pos);font-weight:700;}
+tr.campanha-abaixo .campanha-premio{color:#E00000;}
+.campanha-tabela-wrap{padding:16px 64px 40px;overflow-x:auto;}
+table.campanha-tabela{width:100%;border-collapse:collapse;font-family:'Inter',sans-serif;}
+table.campanha-tabela th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--ink-soft);padding:10px 14px;border-bottom:2px solid var(--line);}
+table.campanha-tabela td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink);}
+.campanha-nome{font-weight:600;}
+.campanha-num{text-align:right;font-family:'IBM Plex Mono',monospace;}
+tr.campanha-abaixo .campanha-pct{color:#E00000;font-weight:700;}
+tr.campanha-abaixo .campanha-nome{color:#E00000;}
+.campanha-vazia{text-align:center;color:var(--ink-soft);padding:30px;}
+.campanha-custo-wrap{padding:24px 64px 0;}
+.campanha-custo{background:var(--plum);border-radius:16px;padding:22px 28px;display:flex;gap:32px;flex-wrap:wrap;}
+.campanha-custo-label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.06em;text-transform:uppercase;color:#F5C9D4;}
+.campanha-custo-valor{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:#FFFFFF;margin-top:2px;}
+.campanha-custo-total .campanha-custo-valor{color:var(--laranja);font-size:26px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div class="blob blob-laranja"></div>
+    <div class="blob blob-bordo"></div>
+    <div class="blob blob-claro"></div>
+    <div class="blob blob-claro2"></div>
+    <div class="header-top">
+      <div class="logo-mark"><img src="data:image/png;base64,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" alt="vero"></div>
+      <div class="eyebrow">Missão Possível 2027 · Parceiros Nacional · Dezembro</div>
+    </div>
+    <div class="headline">Parcial Campanha</div>
+    <div class="subline">Bateu 120% da meta, missão cumprida. A cada nível de acesso, o prêmio sobe. · Dezembro</div>
+    <div class="campanha-faixas">
+      <div class="campanha-faixa"><div class="campanha-faixa-pct">120%</div><div class="campanha-faixa-valor">R$ 500</div></div>
+<div class="campanha-faixa"><div class="campanha-faixa-pct">150%</div><div class="campanha-faixa-valor">R$ 650</div></div>
+<div class="campanha-faixa"><div class="campanha-faixa-pct">170%</div><div class="campanha-faixa-valor">R$ 800</div></div>
+<div class="campanha-faixa"><div class="campanha-faixa-pct">200%</div><div class="campanha-faixa-valor">R$ 1.000</div></div>
+    </div>
+  </div>
+
+  <div class="campanha-custo-wrap">
+    <div class="campanha-custo">
+      <div>
+        <div class="campanha-custo-label">Meta do período</div>
+        <div class="campanha-custo-valor">1.848</div>
+      </div>
+      <div>
+        <div class="campanha-custo-label">Projeção de entrega</div>
+        <div class="campanha-custo-valor">82,95%</div>
+      </div>
+      <div class="campanha-custo-total">
+        <div class="campanha-custo-label">Premiação estimada</div>
+        <div class="campanha-custo-valor">R$ 0,00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="campanha-legenda"><span class="ponto"></span>Abaixo de 120% de projeção da meta</div>
+
+  <div class="campanha-tabela-wrap">
+    <table class="campanha-tabela">
+      <thead>
+        <tr>
+          <th>Gestor</th>
+          <th style="text-align:right;">Meta</th>
+          <th style="text-align:right;">Instaladas</th>
+          <th style="text-align:right;">Projeção</th>
+          <th style="text-align:right;">% Entrega</th>
+          <th style="text-align:right;">% Projeção</th>
+          <th style="text-align:right;">Premiação estimada</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr class="campanha-linha campanha-abaixo">
+          <td class="campanha-nome">EMANUELLE CRISTINE CARDOSO CUNHA PIRES DOS SANTOS</td>
+          <td class="campanha-num">1.848</td>
+          <td class="campanha-num">73</td>
+          <td class="campanha-num">1.533,00</td>
+          <td class="campanha-num">3,95%</td>
+          <td class="campanha-num campanha-pct">82,95%</td>
+          <td class="campanha-num campanha-premio">R$ 0,00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="padding:0 64px 32px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);">Atualizado em 02/12/2026 às 10:30 · 1 ponto = R$ 1,00 · período 01/12 a 31/12 · 21 dias úteis</div>
+</div>
+</body>
+</html>
